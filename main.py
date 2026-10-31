@@ -97,20 +97,23 @@ def main():
     # Choix du rangement des nouveaux médias
     choix_rangement = input(
         "\nComment ranger les nouveaux médias ?\n"
-        "oui : recalculer leur date et les classer chronologiquement\n"
-        "non : conserver l'arborescence de la source\n"
-        "Réponse (oui ou non) : "
+        "1 : recalculer leur date et les classer chronologiquement\n"
+        "2 : conserver l'arborescence de la source\n"
+        "3 : faire une copie simple dans la destination\n"
+        "Réponse (1,2 ou 3) : "
     ).strip().lower()
 
-    while choix_rangement not in {"oui", "non"}:
-        print("Réponse invalide, réponds par oui ou non.")
+    while choix_rangement not in {"1","2","3"}:
+        print("Réponse invalide, réponds par 1, 2 ou 3.")
         choix_rangement = input(
-            "oui : recalculer leur date\n"
-            "non : conserver l'arborescence de la source\n"
-            "Réponse (oui ou non) : "
+            "1 : recalculer leur date et les classer chronologiquement\n"
+            "2 : conserver l'arborescence de la source\n"
+            "3 : faire une copie simple dans la destination\n"
+            "Réponse (1,2 ou 3) : "
         ).strip().lower()
 
-    suivre_rangement_source = choix_rangement == "non"
+    suivre_rangement_source = choix_rangement == 2
+    copie_pure = choix_rangement == 3
 
     # Compteurs globaux
     total_detection = 0
@@ -150,7 +153,8 @@ def main():
             destination,
             extensions,
             suivre_rangement_source=suivre_rangement_source,
-            racine_source=racine_source
+            racine_source=racine_source,
+            copie_pure=copie_pure
         )
 
         # Addition au bilan global

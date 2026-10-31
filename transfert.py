@@ -97,7 +97,8 @@ def ajouter_nouvelles(
     destination,
     nouvelles,
     suivre_rangement_source=False,
-    racine_source=None
+    racine_source=None,
+    copie_pure=False
 ):
     n = 0
     d = 0
@@ -118,6 +119,10 @@ def ajouter_nouvelles(
 
                     new_desti = destination / chemin_relatif.parent
                     new_desti.mkdir(parents=True, exist_ok=True)
+                    
+                elif copie_pure:
+                    #faire une copie pur et dure sans rangement en dossiers
+                    new_desti=destination
 
                 else:
                     new_desti = trouver_dossier_chrono(
@@ -181,7 +186,8 @@ def transferer(
     destination,
     extensions,
     suivre_rangement_source=False,
-    racine_source=None
+    racine_source=None,
+    copie_pure=False
 ):
     valide, destination = verifier_dossier(source, destination)
 
@@ -194,7 +200,8 @@ def transferer(
             destination,
             nouvelles,
             suivre_rangement_source=suivre_rangement_source,
-            racine_source=racine_source
+            racine_source=racine_source,
+            copie_pure=copie_pure
         )
 
         return (
