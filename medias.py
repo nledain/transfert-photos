@@ -62,6 +62,35 @@ def calculer_hash(chemin):
             morceau=fichier.read(4096)
     return hash_objet.hexdigest()
 
+def calculer_hash_rapide(chemin, taille_bloc=64 * 1024):
+    """
+    Calcule une empreinte SHA-256 rapide
+    à partir de trois portions du fichier.
+    """
+
+    hash_sha256 = hashlib.sha256()
+
+    taille = chemin.stat().st_size
+
+    hash_sha256.update(str(taille).encode())
+
+    positions = [
+        0,
+        max(0, taille // 2 - taille_bloc // 2),
+        max(0, taille - taille_bloc)
+    ]
+
+    with open(chemin, "rb") as fichier:
+
+        for position in sorted(set(positions)):
+
+            fichier.seek(position)
+            donnees = fichier.read(taille_bloc)
+
+            hash_sha256.update(donnees)
+
+    return hash_sha256.hexdigest()
+
 
 def trouver_hash(dossier,extensions):
     hashs=set()

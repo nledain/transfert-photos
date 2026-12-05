@@ -2,8 +2,14 @@
 from pathlib import Path
 import shutil
 
-extensions_photos = {".jpg", ".jpeg", ".png", ".jfif"}
-extensions_videos = {".mp4", ".mov", ".avi", ".mkv"}
+extensions_photos = {
+    ".jpg", ".jpeg", ".png", ".jfif",
+    ".heic", ".heif", ".tif", ".tiff", ".dng", ".gif"
+}
+
+extensions_videos = {
+    ".mp4", ".mov", ".avi", ".mkv", ".m4v"
+}
 
 destination_par_defaut = Path.home() / "TransfertPhotos"
 

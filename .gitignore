@@ -12,3 +12,10 @@ __pycache__/
 
 # Configuration personnelle, chemins locaux
 /config_local.py
+
+#Dossier stockant les dossiers temporaires de photos à transférer vers l'iphone
+transfert_iphone/
+
+#Fichiers py pour gérer des soucis avec l'iphone, non concluant donc pas nécessaire à la solution du projet
+/diag_prb_iphone.py
+/iphone.py
